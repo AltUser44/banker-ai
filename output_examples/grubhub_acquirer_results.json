@@ -3,58 +3,34 @@
     {
       "acquirer_name": "DoorDash",
       "acquirer_type": "Strategic",
-      "industry_focus": "Food Delivery & Logistics",
+      "industry_focus": "Online Food Delivery",
       "recent_acquisitions": [
-        "Caviar",
         "Wolt",
-        "Bbot"
+        "Caviar"
       ]
     },
     {
       "acquirer_name": "Uber Technologies (Uber Eats)",
       "acquirer_type": "Strategic",
-      "industry_focus": "Ride-Hailing, Food Delivery",
+      "industry_focus": "Ride-hailing, Online Food Delivery",
       "recent_acquisitions": [
         "Postmates",
-        "Drizly",
-        "Cornershop"
+        "Drizly"
       ]
     },
     {
-      "acquirer_name": "Just Eat Takeaway.com",
+      "acquirer_name": "Wonder Group",
       "acquirer_type": "Strategic",
-      "industry_focus": "Online Food Delivery",
+      "industry_focus": "Food Delivery and Restaurant Brands",
       "recent_acquisitions": [
-        "Grubhub (divestment possible)",
-        "10bis",
-        "Hungryhouse"
-      ]
-    },
-    {
-      "acquirer_name": "Delivery Hero",
-      "acquirer_type": "Strategic",
-      "industry_focus": "Global Food Delivery",
-      "recent_acquisitions": [
-        "Woowa Brothers",
-        "Glovo",
-        "HungerStation"
-      ]
-    },
-    {
-      "acquirer_name": "Deliveroo",
-      "acquirer_type": "Strategic",
-      "industry_focus": "Online Food Delivery",
-      "recent_acquisitions": [
-        "Maple",
-        "Editions (expansion, not strictly M&A)"
+        "Blue Apron"
       ]
     },
     {
       "acquirer_name": "Instacart",
       "acquirer_type": "Strategic",
-      "industry_focus": "Grocery Delivery & Food Logistics",
+      "industry_focus": "Grocery Delivery & eCommerce",
       "recent_acquisitions": [
-        "Caper AI",
         "FoodStorm",
         "Rosie"
       ]
@@ -62,56 +38,84 @@
     {
       "acquirer_name": "Amazon",
       "acquirer_type": "Strategic",
-      "industry_focus": "E-commerce, Logistics, Grocery Delivery",
+      "industry_focus": "eCommerce, Logistics, and Cloud Services",
       "recent_acquisitions": [
         "Whole Foods Market",
-        "iRobot",
-        "Deliveroo (minority stake)"
+        "One Medical",
+        "Zoox"
       ]
     },
     {
-      "acquirer_name": "Meituan",
+      "acquirer_name": "Just Eat Takeaway.com",
       "acquirer_type": "Strategic",
-      "industry_focus": "E-commerce, Food Delivery (China)",
+      "industry_focus": "Global Online Food Delivery",
       "recent_acquisitions": [
-        "Mobike",
-        "Koubei"
+        "Grubhub",
+        "Menulog",
+        "Bistromatics"
       ]
     },
     {
-      "acquirer_name": "Silver Lake Partners",
-      "acquirer_type": "Private Equity",
-      "industry_focus": "Technology, Internet, Consumer Services",
+      "acquirer_name": "Delivery Hero",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Online Food Delivery",
       "recent_acquisitions": [
-        "Zomato (stake)",
-        "Coupang (stake)"
+        "Glovo",
+        "foodpanda"
+      ]
+    },
+    {
+      "acquirer_name": "SoftBank Group",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Technology, Logistics, Food Delivery",
+      "recent_acquisitions": [
+        "Rappi",
+        "DoorDash (stake)"
+      ]
+    },
+    {
+      "acquirer_name": "KKR & Co.",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Global Private Equity, Technology & Logistics",
+      "recent_acquisitions": [
+        "Civitas Solutions",
+        "Exact Software"
+      ]
+    },
+    {
+      "acquirer_name": "Blackstone Group",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Private Equity across Consumer, Tech, Logistics",
+      "recent_acquisitions": [
+        "Superbet",
+        "Servpro"
       ]
     },
     {
       "acquirer_name": "TPG Capital",
       "acquirer_type": "Private Equity",
-      "industry_focus": "Consumer, Technology, Logistics",
+      "industry_focus": "Private Equity, Consumer, Tech & Logistics",
       "recent_acquisitions": [
-        "iFood (stake)",
-        "Uber (stake)"
+        "Wind River",
+        "Nextech"
       ]
     },
     {
-      "acquirer_name": "KKR",
-      "acquirer_type": "Private Equity",
-      "industry_focus": "Consumer, Technology, Logistics, Food",
+      "acquirer_name": "Walmart",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Retail, eCommerce, Logistics",
       "recent_acquisitions": [
-        "Wolt (stake)",
-        "Instacart (stake)"
+        "Jet.com",
+        "Flipkart"
       ]
     },
     {
-      "acquirer_name": "General Atlantic",
-      "acquirer_type": "Private Equity",
-      "industry_focus": "Technology, Consumer, Internet, Food Delivery",
+      "acquirer_name": "Comcast",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Media, Telecommunications, Technology",
       "recent_acquisitions": [
-        "Delivery Hero (stake)",
-        "Doordash (stake)"
+        "Xumo",
+        "Sky"
       ]
     }
   ]
