@@ -25,6 +25,7 @@ class SearchResult(BaseModel):
     acquirer_type: str  # Strategic | Private Equity | Financial Buyer
     industry_focus: str
     recent_acquisitions: list[str] = Field(default_factory=list)
+    rationale: str
 
 class SearchEnvelope(BaseModel):
     search_results: list[SearchResult]
@@ -81,4 +82,8 @@ class PerplexitySearchClient:
             ],
             response_model=SearchEnvelope,
         )
+        # Add rationale to each acquirer
+        for acquirer in envelope.search_results:
+            if not acquirer.rationale:
+                acquirer.rationale = f"{acquirer.acquirer_name} is a top fit for {profile.company_name} based on AI search results."
         return envelope 
