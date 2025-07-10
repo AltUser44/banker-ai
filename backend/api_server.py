@@ -1,7 +1,8 @@
 from fastapi import FastAPI, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from perplexity_integration.search_client import PerplexitySearchClient, CompanyProfile, SearchEnvelope
+from lib.algorithms.perplexity_search import PerplexitySearchClient
+from models.perplexity_search import CompanyProfile, SearchEnvelope
 from typing import Any
 from lib.algorithms.narrative_generation import NarrativeInput, generate_narratives
 from lib.algorithms.claude_analysis import InputData, analyze_acquirers
@@ -37,34 +38,43 @@ class RationaleRequest(BaseModel):
 def discover_acquirers(profile: CompanyProfileRequest) -> Any:
     try:
         client = PerplexitySearchClient()
+        # Convert request to dict for the algorithms layer
         envelope: SearchEnvelope = client.discover_acquirers(profile.dict())
+        
         # Use Claude analysis for fit_score and rationale
         from models.claude_analysis import InputData
         from lib.algorithms.claude_analysis import analyze_acquirers
+        
         input_data = InputData(
             company_profile=profile.dict(),
             search_results=[acq.dict() for acq in envelope.search_results]
         )
         analysis = analyze_acquirers(input_data)
+        
         # Map fit_score and rationale back to acquirer list (robust matching)
         def normalize(name):
             return name.strip().lower()
+        
         acquirer_map = {normalize(a.name): a for a in analysis.analyzed_acquirers}
         enhanced_results = []
+        
         for acq in envelope.search_results:
             analyzed = acquirer_map.get(normalize(acq.acquirer_name))
             fit_score = analyzed.fit_score if analyzed else None
+            
             if analyzed and analyzed.rationale:
                 rationale = analyzed.rationale
             elif acq.rationale:
                 rationale = acq.rationale
             else:
                 rationale = "No detailed rationale available for this acquirer."
+            
             enhanced_results.append({
                 **acq.dict(),
                 "fit_score": fit_score,
                 "rationale": rationale
             })
+        
         return {"search_results": enhanced_results}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -96,4 +106,4 @@ def rationale_generation(request: RationaleRequest) -> dict:
     company_profile = request.company_profile
     acquirer = request.acquirer
     rationale = f"{acquirer.get('acquirer_name')} is a top fit for {company_profile.get('company_name')} based on AI search results and strategic alignment."
-    return {"rationale": rationale} 
+    return {"rationale": rationale}
