@@ -45,7 +45,8 @@ def analyze_acquirers(input_data: InputData) -> AcquirerAnalysis:
         messages=[
             {"role": "system", "content": analysis_prompt["system"]},
             {"role": "user", "content": user_prompt}
-        ]
+        ], 
+        temperature = 0
     )
     
     # Sort by fit_score descending

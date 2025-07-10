@@ -48,7 +48,8 @@ def generate_narratives(input_data: NarrativeInput) -> NarrativeOutput:
         messages=[
             {"role": "system", "content": narrative_prompt["system"]},
             {"role": "user", "content": user_prompt}
-        ]
+        ], 
+        temperature = 0
     )
     
     return result
