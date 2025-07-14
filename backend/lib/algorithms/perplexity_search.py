@@ -4,6 +4,7 @@ import json
 from dotenv import load_dotenv
 import instructor
 from openai import OpenAI
+from config import PERPLEXITY_API_KEY
 
 from models.perplexity_search import CompanyProfile, SearchResult, SearchEnvelope
 
@@ -24,7 +25,7 @@ _PPLX_MODEL = "sonar-pro"
 
 class PerplexitySearchClient:
     def __init__(self, api_key: str | None = None, model: str = _PPLX_MODEL):
-        api_key = api_key or os.getenv("PERPLEXITY_API_KEY")
+        api_key = api_key or PERPLEXITY_API_KEY
         openai_client = OpenAI(api_key=api_key, base_url="https://api.perplexity.ai")
         self.client = instructor.from_perplexity(openai_client)
         self.model = model

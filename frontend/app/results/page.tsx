@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Badge } from "@/components/ui/badge"
+import { BANKER_AI_API_URL } from "@/config"
 
 interface CompanyProfile {
   company_name: string
@@ -68,7 +69,7 @@ export default function ResultsPage() {
         fit_score: 100,
         rationale: "Top fit based on AI search results."
       }
-      const response = await fetch("http://localhost:8000/narrative-generation", {
+      const response = await fetch(`${BANKER_AI_API_URL}/narrative-generation`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -102,7 +103,7 @@ export default function ResultsPage() {
     setLoadingRationale(acquirer.acquirer_name);
     setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: null }));
     try {
-      const response = await fetch("http://localhost:8000/rationale-generation", {
+      const response = await fetch(`${BANKER_AI_API_URL}/rationale-generation`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

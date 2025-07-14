@@ -4,6 +4,7 @@ import sys
 import instructor
 from anthropic import Anthropic
 from dotenv import load_dotenv
+from config import ANTHROPIC_API_KEY
 
 from models.claude_analysis import InputData, AcquirerAnalysis
 
@@ -16,7 +17,7 @@ def load_prompts():
         return json.load(f)
 
 # Initialize client
-client = instructor.from_anthropic(Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")))
+client = instructor.from_anthropic(Anthropic(api_key=ANTHROPIC_API_KEY))
 
 def load_input_from_json(filepath: str) -> InputData:
     """Load input data from JSON file."""

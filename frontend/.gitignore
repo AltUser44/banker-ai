@@ -16,8 +16,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# ignore all .env files (except .env.sample)
 .env*
+!.env.sample
 
 # vercel
 .vercel

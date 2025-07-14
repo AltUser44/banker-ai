@@ -4,6 +4,7 @@ import sys
 import instructor
 from anthropic import Anthropic
 from dotenv import load_dotenv
+from config import ANTHROPIC_API_KEY
 
 from models.narrative_generation import NarrativeInput, NarrativeOutput
 
@@ -16,7 +17,7 @@ def load_prompts():
         return json.load(f)
 
 # Initialize client
-client = instructor.from_anthropic(Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")))
+client = instructor.from_anthropic(Anthropic(api_key=ANTHROPIC_API_KEY))
 
 def load_analysis_from_json(filepath: str) -> NarrativeInput:
     """Load acquirer analysis data from JSON file."""

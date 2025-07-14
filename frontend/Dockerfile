@@ -1,18 +1,18 @@
-# 1. Build stage
-FROM node:20-alpine AS builder
+FROM node:20-alpine
+
+# Set the working directory in the container
 WORKDIR /app
+
+# Copy dependency config files, and install dependencies
 COPY package.json pnpm-lock.yaml* package-lock.json* yarn.lock* ./
 RUN npm install --legacy-peer-deps
+
+# Copy the rest of the application code, and build it
 COPY . .
 RUN npm run build
 
-# 2. Production stage
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/node_modules ./node_modules
+# Expose the port the app runs on within the container
 EXPOSE 3000
-CMD ["npm", "start"] 
+
+# Start the application
+CMD ["npm", "start"]

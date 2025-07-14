@@ -4,6 +4,7 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
 import Link from "next/link"
+import { ENV } from "@/config"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -18,6 +19,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  console.info(`Rendering RootLayout (environment: ${ENV})`)
   return (
     <html lang="en">
       <body className={inter.className + " bg-obrGray min-h-screen"}>

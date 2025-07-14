@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { Loader2, Building2, TrendingUp, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
+import { BANKER_AI_API_URL } from "@/config"
 
 interface CompanyProfile {
   company_name: string
@@ -85,7 +86,7 @@ export default function CompanyInputForm() {
     setError(null)
     setResults(null)
     try {
-      const response = await fetch("http://localhost:8000/discover-acquirers", {
+      const response = await fetch(`${BANKER_AI_API_URL}/discover-acquirers`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(profile),
