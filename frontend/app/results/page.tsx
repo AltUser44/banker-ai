@@ -49,6 +49,8 @@ export default function ResultsPage() {
   const [loadingRationale, setLoadingRationale] = useState<string | null>(null)
   const [rationaleModal, setRationaleModal] = useState<{ open: boolean, acquirer: Acquirer | null }>({ open: false, acquirer: null })
   const [narrativeModal, setNarrativeModal] = useState<{ open: boolean, acquirer: Acquirer | null }>({ open: false, acquirer: null })
+  const [openRationale, setOpenRationale] = useState<{ [name: string]: boolean }>({})
+  const [openNarrative, setOpenNarrative] = useState<{ [name: string]: boolean }>({})
   const router = useRouter()
 
   useEffect(() => {
@@ -63,11 +65,12 @@ export default function ResultsPage() {
     setLoadingNarrative(acquirer.acquirer_name)
     setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: null }))
     try {
+      // Use actual fit_score and rationale if available
       const analyzedAcquirer = {
         name: acquirer.acquirer_name,
         category: acquirer.acquirer_type,
-        fit_score: 100,
-        rationale: "Top fit based on AI search results."
+        fit_score: acquirer.fit_score ?? 100,
+        rationale: acquirer.rationale || "Top fit based on AI search results."
       }
       const response = await fetch(`${BANKER_AI_API_URL}/narrative-generation`, {
         method: "POST",
@@ -80,15 +83,18 @@ export default function ResultsPage() {
       })
       if (!response.ok) throw new Error("Failed to generate narrative.")
       const data = await response.json()
-      const narrative = data.narratives?.[0]?.acquirer_specific_rationale || "No narrative returned."
+      // Find the narrative for this acquirer by name
+      const narrativeObj = data.narratives?.find(
+        (n: any) => n.acquirer_name === acquirer.acquirer_name
+      )
+      const narrative = narrativeObj?.acquirer_specific_rationale || "No narrative returned."
       setNarratives(prev => ({ ...prev, [acquirer.acquirer_name]: narrative }))
       // Save all narratives to localStorage
       const allNarratives = JSON.parse(localStorage.getItem("narratives") || "{}")
       allNarratives[acquirer.acquirer_name] = narrative
       localStorage.setItem("narratives", JSON.stringify(allNarratives))
       toast.success("Narrative generated!")
-      // Navigate to the dynamic narrative page
-      router.push(`/narrative/${encodeURIComponent(acquirer.acquirer_name)}`)
+      setOpenNarrative(prev => ({ ...prev, [acquirer.acquirer_name]: true }))
     } catch (err) {
       setNarratives(prev => ({ ...prev, [acquirer.acquirer_name]: null }))
       setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: "Error generating narrative." }))
@@ -120,12 +126,65 @@ export default function ResultsPage() {
       );
       localStorage.setItem("acquirerResults", JSON.stringify(updated));
       toast.success("Rationale generated!");
-      router.push(`/rationale/${encodeURIComponent(acquirer.acquirer_name)}`);
+      setOpenRationale(prev => ({ ...prev, [acquirer.acquirer_name]: true }))
+      // Update results state to reflect new rationale
+      setResults(updated)
     } catch (err) {
       setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: "Error generating rationale." }));
       toast.error("Error generating rationale.");
     } finally {
       setLoadingRationale(null);
+    }
+  }
+
+  const handleToggleNarrative = async (acquirer: Acquirer) => {
+    // If already open, just toggle off
+    if (openNarrative[acquirer.acquirer_name]) {
+      setOpenNarrative(prev => ({ ...prev, [acquirer.acquirer_name]: false }))
+      return
+    }
+    // If already fetched, just show
+    if (narratives[acquirer.acquirer_name]) {
+      setOpenNarrative(prev => ({ ...prev, [acquirer.acquirer_name]: true }))
+      return
+    }
+    // Otherwise, fetch/generate
+    setLoadingNarrative(acquirer.acquirer_name)
+    setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: null }))
+    try {
+      const analyzedAcquirer = {
+        name: acquirer.acquirer_name,
+        category: acquirer.acquirer_type,
+        fit_score: acquirer.fit_score ?? 100,
+        rationale: acquirer.rationale || "Top fit based on AI search results."
+      }
+      const response = await fetch(`${BANKER_AI_API_URL}/narrative-generation`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company_profile: profile,
+          analyzed_acquirers: [analyzedAcquirer],
+          top_k: 1
+        }),
+      })
+      if (!response.ok) throw new Error("Failed to generate narrative.")
+      const data = await response.json()
+      const narrativeObj = data.narratives?.find(
+        (n: any) => n.acquirer_name === acquirer.acquirer_name
+      )
+      const narrative = narrativeObj?.acquirer_specific_rationale || "No narrative returned."
+      setNarratives(prev => ({ ...prev, [acquirer.acquirer_name]: narrative }))
+      const allNarratives = JSON.parse(localStorage.getItem("narratives") || "{}")
+      allNarratives[acquirer.acquirer_name] = narrative
+      localStorage.setItem("narratives", JSON.stringify(allNarratives))
+      toast.success("Narrative generated!")
+      setOpenNarrative(prev => ({ ...prev, [acquirer.acquirer_name]: true }))
+    } catch (err) {
+      setNarratives(prev => ({ ...prev, [acquirer.acquirer_name]: null }))
+      setErrors(prev => ({ ...prev, [acquirer.acquirer_name]: "Error generating narrative." }))
+      toast.error("Error generating narrative.")
+    } finally {
+      setLoadingNarrative(null)
     }
   }
 
@@ -178,26 +237,26 @@ export default function ResultsPage() {
                   <span className="font-medium">Recent Acquisitions:</span> {acquirer.recent_acquisitions.join(", ")}
                 </div>
               )}
-              {acquirer.rationale && (
-                <div className="mt-2 p-3 bg-green-50 rounded-xl text-green-900 text-sm border border-green-200 animate-fadein">
-                  <span className="font-semibold">Rationale:</span> {acquirer.rationale}
-                </div>
-              )}
-              {!acquirer.rationale && (
-                <div className="mt-2 p-3 bg-yellow-50 rounded-xl text-yellow-900 text-sm border border-yellow-200 animate-fadein">
-                  <span className="font-semibold">Rationale:</span> No rationale available for this acquirer.
-                </div>
-              )}
               <div className="flex gap-2 mt-2">
                 <Button
                   className="w-fit generate-narrative-btn"
                   variant="outline"
+                  disabled={loadingRationale === acquirer.acquirer_name}
+                  onClick={() => setOpenRationale(prev => ({ ...prev, [acquirer.acquirer_name]: !prev[acquirer.acquirer_name] }))}
+                >
+                  {loadingRationale === acquirer.acquirer_name ? (
+                    <><Loader2 className="inline-block mr-2 h-4 w-4 animate-spin" /> Loading...</>
+                  ) : "Rationale"}
+                </Button>
+                <Button
+                  className="w-fit generate-narrative-btn"
+                  variant="outline"
                   disabled={loadingNarrative === acquirer.acquirer_name}
-                  onClick={() => handleGenerateNarrative(acquirer)}
+                  onClick={() => handleToggleNarrative(acquirer)}
                 >
                   {loadingNarrative === acquirer.acquirer_name ? (
                     <><Loader2 className="inline-block mr-2 h-4 w-4 animate-spin" /> Generating...</>
-                  ) : "Generate Narrative"}
+                  ) : "Acquisition Narrative"}
                 </Button>
               </div>
               {errors[acquirer.acquirer_name] && (
@@ -205,9 +264,16 @@ export default function ResultsPage() {
                   {errors[acquirer.acquirer_name]}
                 </div>
               )}
-              {narratives[acquirer.acquirer_name] && (
+              {/* Inline Rationale */}
+              {openRationale[acquirer.acquirer_name] && (
+                <div className="mt-2 p-3 bg-green-50 rounded-xl text-green-900 text-sm border border-green-200 animate-fadein">
+                  <span className="font-semibold">Rationale:</span> {acquirer.rationale || "No rationale available for this acquirer."}
+                </div>
+              )}
+              {/* Inline Narrative */}
+              {openNarrative[acquirer.acquirer_name] && (
                 <div className="mt-2 p-3 bg-purple-50 rounded-xl text-purple-900 text-sm border border-purple-200 animate-fadein">
-                  <span className="font-semibold">Narrative:</span> {narratives[acquirer.acquirer_name]}
+                  <span className="font-semibold">Acquisition Narrative:</span> {narratives[acquirer.acquirer_name] || "No narrative available for this acquirer."}
                 </div>
               )}
             </div>
