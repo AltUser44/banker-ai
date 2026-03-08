@@ -1,5 +1,8 @@
 # Banker AI Platform
 
+<img width="1893" height="1034" alt="Screenshot 2026-03-08 131912" src="https://github.com/user-attachments/assets/1866316c-339c-48f3-9e6b-2596dc3debb1" />
+
+
 Banker AI is an M&A Intelligence Platform that leverages AI to analyze company profiles and discover potential acquirers, generate narratives, and provide rationale for M&A activity. The project consists of two main parts:
 
 - **Frontend**: A Next.js/React web application for user interaction.
