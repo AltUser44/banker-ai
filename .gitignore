@@ -1,2 +1,15 @@
 # apple metadata files
 .DS_Store
+
+# Environment variables
+# ignore all .env* files (except .env.sample)
+.env*
+!.env.sample
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
