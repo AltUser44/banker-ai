@@ -1,8 +1,6 @@
 from __future__ import annotations
 from pydantic import BaseModel, Field
 
-# ORIGINAL VERSION - Basic search models before additional acquirer type annotations were introduced.
-
 class CompanyProfile(BaseModel):
     company_name: str
     industry: str

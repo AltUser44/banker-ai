@@ -6,8 +6,6 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 from config import ANTHROPIC_API_KEY
 
-# ORIGINAL VERSION - Basic narrative generation before any batching or caching optimizations.
-# Results are returned as-is from Claude without post-processing.
 from models.narrative_generation import NarrativeInput, NarrativeOutput
 
 load_dotenv()

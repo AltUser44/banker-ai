@@ -1,29 +1,25 @@
 from pydantic import BaseModel
-from typing import List, Optional
-
-# ORIGINAL VERSION - Basic data models before Optional fields and advanced validation were added.
-# The enhanced version uses more permissive Optional types for all financial fields.
+from typing import List
 
 # Input Models
 class CompanyProfile(BaseModel):
     company_name: str
     industry: str
     business_description: str
-    # Basic financial fields - required in original version
-    revenue_current: Optional[float] = None
-    revenue_ttm: Optional[float] = None
-    ebitda: Optional[float] = None
-    headcount: Optional[int] = None
-    funding_stage: Optional[str] = None
-    valuation: Optional[float] = None
-    headquarters: Optional[str] = None
+    revenue_current: float
+    revenue_ttm: float
+    ebitda: float
+    headcount: int
+    funding_stage: str
+    valuation: float
+    headquarters: str
 
 class SearchResult(BaseModel):
     acquirer_name: str
     acquirer_type: str
     industry_focus: str
     recent_acquisitions: List[str]
-    rationale: Optional[str] = None
+    rationale: str
 
 class InputData(BaseModel):
     company_profile: CompanyProfile

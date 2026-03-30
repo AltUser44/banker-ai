@@ -6,8 +6,6 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 from config import ANTHROPIC_API_KEY
 
-# ORIGINAL VERSION - Basic Claude analysis before sorting optimizations were added.
-# The enhanced version sorts analyzed_acquirers by fit_score descending after Claude returns results.
 from models.claude_analysis import InputData, AcquirerAnalysis
 
 load_dotenv()
@@ -52,8 +50,8 @@ def analyze_acquirers(input_data: InputData) -> AcquirerAnalysis:
         temperature = 0
     )
     
-    # ORIGINAL VERSION: No sorting - results are returned in the order Claude provides them.
-    # The enhanced version sorts here: result.analyzed_acquirers.sort(key=lambda x: x.fit_score, reverse=True)
+    # Sort by fit_score descending
+    result.analyzed_acquirers.sort(key=lambda x: x.fit_score, reverse=True)
     return result
 
 if __name__ == "__main__":

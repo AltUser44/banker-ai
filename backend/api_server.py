@@ -7,9 +7,6 @@ from typing import Any
 from lib.algorithms.narrative_generation import NarrativeInput, generate_narratives
 from lib.algorithms.claude_analysis import InputData, analyze_acquirers
 
-# ORIGINAL VERSION - Basic API server before advanced acquirer matching and normalization helpers.
-# The enhanced version used a normalize() helper function and a dict-based acquirer_map for O(1) lookup.
-# This version uses a simple nested loop for matching.
 app = FastAPI()
 
 # Allow CORS for local frontend development
@@ -39,12 +36,12 @@ class RationaleRequest(BaseModel):
 
 @app.post("/discover-acquirers")
 def discover_acquirers(profile: CompanyProfileRequest) -> Any:
-    # ORIGINAL VERSION - Simple linear acquirer matching without normalization or dict-based lookup
     try:
         client = PerplexitySearchClient()
         # Convert request to dict for the algorithms layer
         envelope: SearchEnvelope = client.discover_acquirers(profile.dict())
         
+        # Use Claude analysis for fit_score and rationale
         from models.claude_analysis import InputData
         from lib.algorithms.claude_analysis import analyze_acquirers
         
@@ -54,19 +51,23 @@ def discover_acquirers(profile: CompanyProfileRequest) -> Any:
         )
         analysis = analyze_acquirers(input_data)
         
-        # Simple nested loop to match acquirers by name - no normalization helper, no dict mapping
+        # Map fit_score and rationale back to acquirer list (robust matching)
+        def normalize(name):
+            return name.strip().lower()
+        
+        acquirer_map = {normalize(a.name): a for a in analysis.analyzed_acquirers}
         enhanced_results = []
+        
         for acq in envelope.search_results:
-            fit_score = None
-            rationale = acq.rationale if acq.rationale else "No detailed rationale available for this acquirer."
+            analyzed = acquirer_map.get(normalize(acq.acquirer_name))
+            fit_score = analyzed.fit_score if analyzed else None
             
-            # Basic linear search for a matching analyzed acquirer
-            for analyzed in analysis.analyzed_acquirers:
-                if analyzed.name == acq.acquirer_name:
-                    fit_score = analyzed.fit_score
-                    if analyzed.rationale:
-                        rationale = analyzed.rationale
-                    break
+            if analyzed and analyzed.rationale:
+                rationale = analyzed.rationale
+            elif acq.rationale:
+                rationale = acq.rationale
+            else:
+                rationale = "No detailed rationale available for this acquirer."
             
             enhanced_results.append({
                 **acq.dict(),
@@ -102,7 +103,6 @@ def claude_analysis(input_data: dict) -> Any:
 
 @app.post("/rationale-generation")
 def rationale_generation(request: RationaleRequest) -> dict:
-    # ORIGINAL VERSION - Simple static rationale string, no AI call
     company_profile = request.company_profile
     acquirer = request.acquirer
     rationale = f"{acquirer.get('acquirer_name')} is a top fit for {company_profile.get('company_name')} based on AI search results and strategic alignment."

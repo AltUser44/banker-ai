@@ -1,8 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
-
-# ORIGINAL VERSION - Basic narrative models before detailed per-field descriptions were added.
-# The enhanced version adds rich Field() descriptions for each narrative output field.
+from typing import List
 
 # Input Models
 class CompanyProfile(BaseModel):

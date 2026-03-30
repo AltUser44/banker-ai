@@ -6,8 +6,6 @@ import instructor
 from openai import OpenAI
 from config import PERPLEXITY_API_KEY
 
-# ORIGINAL VERSION - Basic Perplexity search client before result filtering or post-processing steps.
-# The enhanced version may add deduplication or ranking on the returned acquirer list.
 from models.perplexity_search import CompanyProfile, SearchResult, SearchEnvelope
 
 # -------------------------------------------------------------------------------
