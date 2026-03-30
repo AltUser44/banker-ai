@@ -1,0 +1,155 @@
+{
+  "company_profile": {
+    "company_name": "Grubhub",
+    "industry": "Food Delivery & Logistics",
+    "business_description": "Online food delivery platform connecting restaurants with customers through mobile app and web platform",
+    "revenue_current": 2000000000.0,
+    "revenue_ttm": 2100000000.0,
+    "ebitda": 150000000.0,
+    "headcount": 2800,
+    "funding_stage": "Public",
+    "valuation": 8500000000.0,
+    "headquarters": "Chicago, IL"
+  },
+  "search_results": [
+    {
+      "acquirer_name": "DoorDash",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Food Delivery",
+      "recent_acquisitions": [
+        "Caviar",
+        "Wolt",
+        "Bbot"
+      ]
+    },
+    {
+      "acquirer_name": "Uber Technologies (Uber Eats)",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Ridesharing & Food Delivery",
+      "recent_acquisitions": [
+        "Postmates",
+        "Drizly",
+        "Cornershop"
+      ]
+    },
+    {
+      "acquirer_name": "Instacart",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Grocery & Food Delivery",
+      "recent_acquisitions": [
+        "Rosie",
+        "Caper AI",
+        "FoodStorm"
+      ]
+    },
+    {
+      "acquirer_name": "Just Eat Takeaway.com",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Food Delivery",
+      "recent_acquisitions": [
+        "Grubhub",
+        "Hungryhouse",
+        "10bis"
+      ]
+    },
+    {
+      "acquirer_name": "Amazon",
+      "acquirer_type": "Strategic",
+      "industry_focus": "E-commerce & Technology",
+      "recent_acquisitions": [
+        "Whole Foods Market",
+        "Zoox",
+        "iRobot"
+      ]
+    },
+    {
+      "acquirer_name": "Wonder Group",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Food Delivery & Restaurant Technology",
+      "recent_acquisitions": [
+        "Blue Apron",
+        "Relay Delivery",
+        "Grubhub"
+      ]
+    },
+    {
+      "acquirer_name": "Yandex (Yandex.Eats)",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Technology & Delivery",
+      "recent_acquisitions": [
+        "Foodfox",
+        "Uber Russia JV"
+      ]
+    },
+    {
+      "acquirer_name": "Prosus (Delivery Hero)",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Food Delivery",
+      "recent_acquisitions": [
+        "Glovo",
+        "Woowa Brothers",
+        "HungerStation"
+      ]
+    },
+    {
+      "acquirer_name": "TPG Capital",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Private Equity - Large Cap Consumer & Tech",
+      "recent_acquisitions": [
+        "Nexii",
+        "Transplace",
+        "Wind River"
+      ]
+    },
+    {
+      "acquirer_name": "Silver Lake Partners",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Technology Investments",
+      "recent_acquisitions": [
+        "Zayo Group",
+        "ServiceMax",
+        "ZEG Power"
+      ]
+    },
+    {
+      "acquirer_name": "Advent International",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Consumer, Retail & Technology",
+      "recent_acquisitions": [
+        "Imperial Dade",
+        "CI&T",
+        "Encora"
+      ]
+    },
+    {
+      "acquirer_name": "KKR",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Global PE - Consumer & Infrastructure",
+      "recent_acquisitions": [
+        "CH&CO",
+        "Flowbird",
+        "Civitas"
+      ]
+    },
+    {
+      "acquirer_name": "Walmart",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Retail & Grocery Delivery",
+      "recent_acquisitions": [
+        "Flipkart",
+        "Art.com",
+        "Jet.com"
+      ]
+    },
+    {
+      "acquirer_name": "Comcast",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Media, Technology & Connectivity",
+      "recent_acquisitions": [
+        "Sky",
+        "Xumo",
+        "FreeWheel"
+      ]
+    }
+  ]
+}

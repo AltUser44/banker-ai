@@ -1,0 +1,122 @@
+{
+  "search_results": [
+    {
+      "acquirer_name": "DoorDash",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Online Food Delivery",
+      "recent_acquisitions": [
+        "Wolt",
+        "Caviar"
+      ]
+    },
+    {
+      "acquirer_name": "Uber Technologies (Uber Eats)",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Ride-hailing, Online Food Delivery",
+      "recent_acquisitions": [
+        "Postmates",
+        "Drizly"
+      ]
+    },
+    {
+      "acquirer_name": "Wonder Group",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Food Delivery and Restaurant Brands",
+      "recent_acquisitions": [
+        "Blue Apron"
+      ]
+    },
+    {
+      "acquirer_name": "Instacart",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Grocery Delivery & eCommerce",
+      "recent_acquisitions": [
+        "FoodStorm",
+        "Rosie"
+      ]
+    },
+    {
+      "acquirer_name": "Amazon",
+      "acquirer_type": "Strategic",
+      "industry_focus": "eCommerce, Logistics, and Cloud Services",
+      "recent_acquisitions": [
+        "Whole Foods Market",
+        "One Medical",
+        "Zoox"
+      ]
+    },
+    {
+      "acquirer_name": "Just Eat Takeaway.com",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Online Food Delivery",
+      "recent_acquisitions": [
+        "Grubhub",
+        "Menulog",
+        "Bistromatics"
+      ]
+    },
+    {
+      "acquirer_name": "Delivery Hero",
+      "acquirer_type": "Strategic",
+      "industry_focus": "Global Online Food Delivery",
+      "recent_acquisitions": [
+        "Glovo",
+        "foodpanda"
+      ]
+    },
+    {
+      "acquirer_name": "SoftBank Group",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Technology, Logistics, Food Delivery",
+      "recent_acquisitions": [
+        "Rappi",
+        "DoorDash (stake)"
+      ]
+    },
+    {
+      "acquirer_name": "KKR & Co.",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Global Private Equity, Technology & Logistics",
+      "recent_acquisitions": [
+        "Civitas Solutions",
+        "Exact Software"
+      ]
+    },
+    {
+      "acquirer_name": "Blackstone Group",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Private Equity across Consumer, Tech, Logistics",
+      "recent_acquisitions": [
+        "Superbet",
+        "Servpro"
+      ]
+    },
+    {
+      "acquirer_name": "TPG Capital",
+      "acquirer_type": "Private Equity",
+      "industry_focus": "Private Equity, Consumer, Tech & Logistics",
+      "recent_acquisitions": [
+        "Wind River",
+        "Nextech"
+      ]
+    },
+    {
+      "acquirer_name": "Walmart",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Retail, eCommerce, Logistics",
+      "recent_acquisitions": [
+        "Jet.com",
+        "Flipkart"
+      ]
+    },
+    {
+      "acquirer_name": "Comcast",
+      "acquirer_type": "Non-Obvious Buyer",
+      "industry_focus": "Media, Telecommunications, Technology",
+      "recent_acquisitions": [
+        "Xumo",
+        "Sky"
+      ]
+    }
+  ]
+}
