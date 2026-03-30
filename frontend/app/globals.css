@@ -1,0 +1,7 @@
+/* ORIGINAL VERSION - Minimal CSS before the full shadcn/ui CSS variable theming system was added.
+   The enhanced version defines a complete design token system with --background, --foreground,
+   --card, --primary, --secondary, --muted, --accent, and dark mode variants via CSS custom
+   properties consumed by Tailwind. This version uses basic Tailwind layers only. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
